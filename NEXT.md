@@ -1,0 +1,4 @@
+- revenue.get(...) satırını ekle, print(revenue) ile kontrol et
+- pandas groupby ile sağlama yap
+- Net/brüt ciro kararını yorum olarak yaz
+- sys.argv kontrolünü ekle (len < 2 → kullanım mesajı + sys.exit)
