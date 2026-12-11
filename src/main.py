@@ -10,17 +10,20 @@ import sys
 import csv 
 import logging
 from datetime import datetime
+from decimal import Decimal
 from typing import Optional
 from pydantic import BaseModel, ValidationError
+
 logging.basicConfig(level=logging.INFO)
 
+NON_PRODUCT_CODES = {"M", "S", "D", "POST", "DOT", "BANK CHARGES", "AMAZONFEE"}
 class SalesModel(BaseModel):
     invoice: str
     stock_code: str
     stock_desc : str
     sales_qty: int
     invoice_date : datetime
-    unit_price: float
+    unit_price: Decimal
     customer_id : Optional[str] = None
     customer_country: str
 
@@ -45,9 +48,17 @@ with open(data_path, newline='', mode = 'r') as file:
                            customer_id=row['Customer ID'] or None,
                            customer_country=row['Country']
                           )
-            revenue[satis.stock_code] = revenue.get(satis.stock_code, 0) + satis.sales_qty * satis.unit_price
         except ValidationError as e:
-            logging.warning(f"Line {data_reader.line_num} passed! . An exception occurred when creating sales model !:  {e}")
+            logging.warning(f"Line {data_reader.line_num} skipped! : invalid record. {e}")
             continue 
-print(revenue)
 
+        if satis.stock_code in NON_PRODUCT_CODES:
+            continue
+        if satis.invoice.startswith('C'):
+            continue
+        revenue[satis.stock_code] = revenue.get(satis.stock_code, 0) + satis.sales_qty * satis.unit_price
+
+
+top10 =  sorted(revenue.items(), key= lambda item: item[1], reverse=True)[:10] 
+for sku, total in top10:
+    print(f"{sku:<10} {total:>10.2f}")
