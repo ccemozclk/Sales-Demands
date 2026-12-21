@@ -5,13 +5,13 @@
 # 5. Geçerli satırlarda SKU başına ciroyu topla
 # 6. Sonucu ekrana yazdır
 
-
+import os
 import sys
 import csv 
 import logging
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
+from typing import Optional, Any
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 logging.basicConfig(level=logging.INFO)
@@ -29,7 +29,7 @@ class SalesModel(BaseModel):
     customer_id : Optional[str] = None
     customer_country: str
 
-def parse_row(row): 
+def parse_row(row:dict[str, Any]) -> SalesModel: 
     return SalesModel(invoice = row["Invoice"],
                                 stock_code = row['StockCode'],
                                 stock_desc = row['Description'],
@@ -40,7 +40,7 @@ def parse_row(row):
                                 customer_country = row["Country"]
                                 )
 
-def load_sales(path):
+def load_sales(path: str | os.PathLike ) -> list[SalesModel]:
     sales = []
     with open(path, "r", newline= '' ) as file :
         datareader = csv.DictReader(file, delimiter=',', quotechar='"')
@@ -51,22 +51,22 @@ def load_sales(path):
                 logging.warning(f"Line {datareader.line_num} skipped . An Error occured : {e}")
         return sales
 
-def compute_revenue(sales) : 
-    revenue = dict()
+def compute_revenue(sales: list[SalesModel]) -> dict[str, Decimal]:
+    revenue : dict[str, Decimal] = {}
     for sale in sales:
         if sale.invoice.startswith('C'):
             continue
         if sale.stock_code in NON_PRODUCT_CODES:
             continue
-        revenue[sale.stock_code] = revenue.get(sale.stock_code,0) + sale.sales_qty * sale.unit_price
+        revenue[sale.stock_code] = revenue.get(sale.stock_code,Decimal("0")) + sale.sales_qty * sale.unit_price
     return revenue
 
-def top_n(revenue, n = 10):
+def top_n(revenue : dict[str, Decimal], n : int = 10) -> list[tuple[str, Decimal]]:
     result = sorted(revenue.items(), key= lambda item: item[1], reverse=True)[:n] 
     return result
 
 
-def main():
+def main() -> None:
     if len(sys.argv) < 2:
         print("Usage: python -m src.main <file_path>")
         sys.exit(1)

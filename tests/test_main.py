@@ -37,8 +37,7 @@ def test_cancelled_invoice_excluded():
 def test_revenue_sums_same_sku():
     row1 = {**VALID_ROW, "Quantity" : "2"}
     row2 = {**VALID_ROW, "Quantity" : "3"}
-    sales = []
-    sales.append(parse_row(row1))
-    sales.append(parse_row(row2))
+    
+    sales = [parse_row(row1), parse_row(row2)]
     revenue = compute_revenue(sales)
     assert revenue["22079"] == Decimal("8.25")
