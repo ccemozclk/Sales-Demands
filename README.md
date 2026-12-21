@@ -22,7 +22,7 @@
 
 -   Sales Revenue CLI çalıştırmak için, 
 
-- ```python -m src.main *datapath*```
+- ```python -m src.main datapath```
 
 ## Test
 - Testleri çalıştırmak için, ```python -m pytest -v```
