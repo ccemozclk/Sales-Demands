@@ -90,6 +90,5 @@ gibi bir yapı kurulur . Eğer bir liste içinde eleman eklemesi yapılacak ise,
 
 4. KeyError ve ValidationError farkı, bir csv veya farklı bir veri kaynağında var olmayan bir kolon isminden kaynaklanan hata, model henüz oluşmadan önce `row['Quantity']` satırında, `KeyError` olarak ortaya çıkar. `ValidationError` ise, yalnızca kolon içindeki değer modelde tanımlanan veri tipine/veri yapısına uyumsamadığında ortaya çıkar . `except ValidationError` bloğu `KeyError` hatasını yakalamaz;PROGRAM ÇÖKER, YAPI HATASI GIZLENMEMIS OLUR. 
 
-5. **Çalışma yöntemi:** Tahmin et → çalıştır → karşılaştır.
-   Emin olmadığımda tahmin etmem, iki satırlık bir deneme
+5. **Çalışma yöntemi:** Tahmin et → çalıştır → karşılaştır. Emin olmadığımda tahmin etmem, iki satırlık bir deneme
    yaparım.
