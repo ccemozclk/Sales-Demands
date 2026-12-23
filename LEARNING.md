@@ -23,6 +23,9 @@ Ayrıca, Function içinde bir dictionary tanımlaması yapılacak ise, ```revenu
 
 * Soru 2: Bir döngüde sonuçları biriktirirken neden sales = [parse_row(row)] ya da revenue.update({...}) gibi atamalar yanlış sonuç verir? Doğru biriktirme kalıbı nedir? (Bu hatayı 3 kez yaptım: update, main içindeki sale değişkeni ve load_sales.)
 
+    -> Cunku bir döngü içinde satır satır işlem yapılırken, sales = [parse_row(row)] şeklinde bir tanımlama yaptığımızda, her bir satırda sales isimli list öğesi yeniden oluşturulur. Bizim amacımız ise function başında oluşturulan sales değişkenine satır satır ekleme yapmak. Ama bu şekilde yaptığımızda her bir satırda sales listesi oluşturulur ama birsonraki satır eklenmez. 
+    revenue.update({...}) yapmanın sakıncası ise, döngüde yer alan ilk stock code değeri için bir kere revenue değeri hesaplanır ancak, update işlemi ile her defasında sadece tek bir stock code için güncelleme yapılıp durulur . Bu da liste öğesi oluşturmak veya dictionary öğesi oluşturmak yerine tek bir stock kodunun revenue değerini güncelleyip durur. 
+
 
 * Kurallar: Önce cevabı kâğıda yaz, sonra kodu çalıştırıp kontrol et.
 
@@ -33,6 +36,9 @@ for sku, amount in [("A", 2), ("B", 3), ("A", 5)]:
     totals = {sku: amount}
 print(totals)
 ```
+-> {"A" : 5, "B" : 3}
+
+-> totals = totals.get(sku,0) + totals[sku]
 
 Bu kod ne yazdırır? Ardından tek bir satırı değiştirerek çıktının {'A': 7, 'B': 3} olmasını sağla.
 
@@ -44,14 +50,26 @@ def load(path):
         reader = csv.DictReader(f)
     return [row for row in reader]
 ```
-
 Bu fonksiyon çalışır mı? Çalışmazsa hangi hatayı verir ve neden? Düzelt.
 
+
+--> Çalışmaz, çünkü with open ile dosyayı açıp reader ile okuyucu tanımlıyoruz. Sonrasında okunan satırlara hiç bir şey yapmadan file kapanıyor. 
+
+--> 
+```
+def load(path):
+    lines = []
+    with open(path) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            lines.append(row)
+    return lines
+```
 3. Senaryo
 
 CSV dosyasındaki "Quantity" sütununun adı "Qty" olarak değişti. "parse_row" fonksiyonu "except Exception" bloğunun içinde çağrılıyor.
 
-Program çöker mi?
-Ekrana ne yazdırır?
-except ValidationError kullanılsaydı ne olurdu?
-Hangisi daha iyi, neden?
+Program çöker mi? -> Hayır
+Ekrana ne yazdırır? -> Muhtemelen parse_row functionu içinde quantity olduğu için böyle bir satır bulamadığını belirten bir exception döndürür. 
+except ValidationError kullanılsaydı ne olurdu? -> Burada, daha önce denediğim bir şekilde böyle bir kolon olmadığını belirten bir doğrulama hatası döndürür. 
+Hangisi daha iyi, neden? -> Validation Error döndürmek daha doğru. Çünkü, model tanımlamada yapılan bir tanım ve veri uyuşmazlığını yakalar;gizlemeden programı çökertir. 
