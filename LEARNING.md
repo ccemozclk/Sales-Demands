@@ -73,3 +73,23 @@ Program çöker mi? -> Hayır
 Ekrana ne yazdırır? -> Muhtemelen parse_row functionu içinde quantity olduğu için böyle bir satır bulamadığını belirten bir exception döndürür. 
 except ValidationError kullanılsaydı ne olurdu? -> Burada, daha önce denediğim bir şekilde böyle bir kolon olmadığını belirten bir doğrulama hatası döndürür. 
 Hangisi daha iyi, neden? -> Validation Error döndürmek daha doğru. Çünkü, model tanımlamada yapılan bir tanım ve veri uyuşmazlığını yakalar;gizlemeden programı çökertir. 
+
+## 23 Aralık: Ne öğrendim?
+
+1. Bir döngüde biriktirme kalıbı. Dün öğrendiğimi sandığım konuda bugün yine hata yaptım ama bugün daha kalıcı şekilde zihnimde kaldığını hissediyorum. 
+Bir döngüde yer alan `x= ....` şeklinde atamalarda, x değişkeninin değeri her bir turda tekrardan değiştirilir. Bu durumun önüne geçip, her atamada değeri değiştirmek yerine biriktirme yapmak için, sözlük tipinde, key'in değerinde güncelleme yapılır. Bunun için, 
+```
+for k,v in abc : 
+    d[k] = d.get(k,0) + v
+```
+gibi bir yapı kurulur . Eğer bir liste içinde eleman eklemesi yapılacak ise, mesela bir listeye bir döngü ile satır satır eleman eklemesi yapılırken, liste.appen(....) kalıbı kullanılır.
+
+2. d[k] ve d.get(k,0) farkı, normalde bir dictionary de eğer d[k] ile k key'inin değerini çağırmak istediğimizde sözlük içinde k şeklinde bir key değeri yok ise, KeyError döndürür. Ancak, d.get(k,0) yaptığımızda, bir dictionary içinde k şeklinde bir key yok ise varsayılan olarak 0 döndürür. SQL de yer alan ISNULL(VALUE, ALTERNATE ) yapısına benzer. 
+
+3. DictReader dosyayı geç okur, bir csv.Dictreader ile değişken tanımlaması yaptığını varsay. Bu durumda, csv.Dictreader ile tanımlanan bir değişken hiç bir şekilde ilgili dosyadan bir satır okuması yapmaz. Satır okuması, for döngüsü ile csv.DictReader ile tanımlanan değişken değerleri satırları kullanılarak okunur. Eğer satır satır , döngü ile okunacak veri için, for döngüsü, with bloğunun dışında yer alıyor ise, dosya direkt kapanır ve  "Value Error: I/O operation on closed File" yani dosya çoktan kapandı hatası döner. 
+
+4. KeyError ve ValidationError farkı, bir csv veya farklı bir veri kaynağında var olmayan bir kolon isminden kaynaklanan hata, model henüz oluşmadan önce `row['Quantity']` satırında, `KeyError` olarak ortaya çıkar. `ValidationError` ise, yalnızca kolon içindeki değer modelde tanımlanan veri tipine/veri yapısına uyumsamadığında ortaya çıkar . `except ValidationError` bloğu `KeyError` hatasını yakalamaz;PROGRAM ÇÖKER, YAPI HATASI GIZLENMEMIS OLUR. 
+
+5. **Çalışma yöntemi:** Tahmin et → çalıştır → karşılaştır.
+   Emin olmadığımda tahmin etmem, iki satırlık bir deneme
+   yaparım.
