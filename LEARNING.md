@@ -82,7 +82,7 @@ Bir döngüde yer alan `x= ....` şeklinde atamalarda, x değişkeninin değeri 
 for k,v in abc : 
     d[k] = d.get(k,0) + v
 ```
-gibi bir yapı kurulur . Eğer bir liste içinde eleman eklemesi yapılacak ise, mesela bir listeye bir döngü ile satır satır eleman eklemesi yapılırken, liste.appen(....) kalıbı kullanılır.
+gibi bir yapı kurulur . Eğer bir liste içinde eleman eklemesi yapılacak ise, mesela bir listeye bir döngü ile satır satır eleman eklemesi yapılırken, liste.append(....) kalıbı kullanılır.
 
 2. d[k] ve d.get(k,0) farkı, normalde bir dictionary de eğer d[k] ile k key'inin değerini çağırmak istediğimizde sözlük içinde k şeklinde bir key değeri yok ise, KeyError döndürür. Ancak, d.get(k,0) yaptığımızda, bir dictionary içinde k şeklinde bir key yok ise varsayılan olarak 0 döndürür. SQL de yer alan ISNULL(VALUE, ALTERNATE ) yapısına benzer. 
 

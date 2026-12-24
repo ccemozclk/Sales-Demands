@@ -54,8 +54,8 @@ def load_sales(path: str | os.PathLike ) -> list[SalesModel]:
 def compute_revenue(sales: list[SalesModel]) -> dict[str, Decimal]:
     revenue : dict[str, Decimal] = {}
     for sale in sales:
-        if sale.invoice.startswith('C'):
-            continue
+        #if sale.invoice.startswith('C'):
+        #    continue
         if sale.stock_code in NON_PRODUCT_CODES:
             continue
         revenue[sale.stock_code] = revenue.get(sale.stock_code,Decimal("0")) + sale.sales_qty * sale.unit_price

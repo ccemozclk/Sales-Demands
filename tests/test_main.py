@@ -27,12 +27,13 @@ def test_empty_customer_id_becomes_none():
     sale = parse_row(row)
     assert sale.customer_id is None
 
-def test_cancelled_invoice_excluded():
-    row = {**VALID_ROW, "Invoice" : "C500119"}
-    sales = []
-    sales.append(parse_row(row))
+def test_cancellation_offsets_sale():
+    row1 = {**VALID_ROW, "Invoice" : "500108", "Quantity" : "10"}
+    row2 = {**VALID_ROW, "Invoice" : "C500108", "Quantity" : "-10"}
+    
+    sales = [parse_row(row1), parse_row(row2)]
     revenue = compute_revenue(sales)
-    assert "22079" not in revenue
+    assert revenue["22079"] == Decimal("0")
 
 def test_revenue_sums_same_sku():
     row1 = {**VALID_ROW, "Quantity" : "2"}

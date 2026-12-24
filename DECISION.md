@@ -20,3 +20,5 @@
 
     - Net satışı seçmemiz için ne kazandık? sorusuna yanıt aramamız lazım olurdu. Çünkü SKU kodlarında yer alan iptal faturalarının(C ile başlayanlar) orjinal satış faturaları  olmadığı için  negatif değerler elde ediliyordu bundan dolayı brüt satış tercih edildi. Bu durumda kod bazında net satışı hesaplamak doğru olmayacaktı. Kırılımdan bağımsız olarak, müşteri bazında da sku bazında da gelen talebi hesaplamak için brüt satışı hesaplamak daha doğru sonuç verecekti. 
 
+    - Bu mantık, büyük veride işe yaramadığı için, net satışa dönüldü. 
+
