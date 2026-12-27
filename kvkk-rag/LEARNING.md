@@ -1,0 +1,1 @@
+**ValidationError sadece pydantic bir model oluştururken, bir değer tanımlanan tipe uymadığında oluşur.**
