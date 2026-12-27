@@ -9,7 +9,7 @@
 
 - Tüm bu işlemlerden sonra, veri setinde yer alan her bir Sales Model objesindeki Stock Code değerinin Quantity ve UnitPrice değerlerini çarparak, "Stock Code : Revenue" çiftlerinden oluşan bir sözlük oluşturur. En son olarak da, bu sözlükteki Stock Code değerleri, Revenue Değerlerine göre Descending sıralanır ve en üstte kalan 10 ürün filtrelenir. 
 
-- *Not* : Ciro brüt olarak hesaplanır; gerekçesi için DECISIONS.md dosyasına bakın.
+- *Not* : Ciro net olarak hesaplanır; gerekçesi için DECISIONS.md dosyasına bakın.
 
 ## Kurulum
 

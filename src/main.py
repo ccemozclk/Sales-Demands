@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 logging.basicConfig(level=logging.INFO)
 
-NON_PRODUCT_CODES = {"M", "S", "D", "POST", "DOT", "BANK CHARGES", "AMAZONFEE"}
+NON_PRODUCT_CODES = {"M", "S", "D", "POST", "DOT", "BANK CHARGES", "AMAZONFEE", "PADS", "B", "CRUK"}
 
 class SalesModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -75,7 +75,7 @@ def main() -> None:
     revenue = compute_revenue(sales)
     for sku, total in top_n(revenue):
         print(f"{sku:<10} {total:>10.2f}")
-
+    
 
 if __name__ == "__main__":
     main()
